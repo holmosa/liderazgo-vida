@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Panel CUVICO · Liderómetro VIDA</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="img/cuvico-isotipo-naranja.png">
+<link rel="stylesheet" href="vendor/vendor.css">
+<link rel="stylesheet" href="css/app.css">
+<style>
+body{background:var(--bg)}
+.pn{max-width:1180px;margin:0 auto;padding:0 24px 40px}
+.top{background:var(--azul);color:#fff}
+.top .pn{display:flex;align-items:center;gap:18px;padding-top:16px;padding-bottom:16px}
+.top img{height:22px}
+.top h1{font-size:18px;margin:0;font-weight:600;flex:1}
+.top button{background:rgba(255,255,255,.12);color:#fff;border:0;border-radius:10px;padding:9px 14px;font-size:14px}
+.tabs{display:flex;gap:6px;margin:18px 0 14px}
+.tabs button{border:0;background:#fff;border-radius:10px;padding:10px 16px;font-size:14px;font-weight:600;color:var(--gris);border:1px solid var(--linea)}
+.tabs button.on{background:var(--azul);color:#fff;border-color:var(--azul)}
+.filtros{display:flex;gap:10px;flex-wrap:wrap;background:#fff;border:1px solid var(--linea);border-radius:14px;padding:12px 14px;margin-bottom:14px;align-items:flex-end}
+.filtros label{font-size:12px;color:var(--gris);display:block;margin-bottom:4px}
+.filtros select{font:inherit;font-size:14px;padding:8px 10px;border:1px solid var(--linea);border-radius:9px;min-width:170px;background:#fff}
+.kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:14px}
+.kpi{background:#fff;border:1px solid var(--linea);border-radius:14px;padding:14px 16px}
+.kpi small{font-size:12.5px;color:var(--gris)}
+.kpi b{display:block;font-size:30px;color:var(--azul);font-weight:700;margin-top:2px}
+.kpi.dest{background:var(--azul)}.kpi.dest small{color:#C9DAF0}.kpi.dest b{color:#fff}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:14px}
+.c4{grid-column:span 4}.c5{grid-column:span 5}.c6{grid-column:span 6}.c7{grid-column:span 7}.c8{grid-column:span 8}.c12{grid-column:span 12}
+.box{background:#fff;border:1px solid var(--linea);border-radius:16px;padding:16px 18px}
+.box h3{margin:0 0 4px;font-size:16px;color:var(--azul)}
+.box .sub{font-size:12.5px;color:var(--gris);margin:0 0 12px}
+.bh{display:grid;grid-template-columns:minmax(120px,210px) 1fr 52px;gap:10px;align-items:center;font-size:13px;margin:7px 0}
+.bh-k{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bh-t{height:12px;background:#EDF1F5;border-radius:6px;overflow:hidden}
+.bh-b{height:12px;border-radius:6px}
+.bh b{text-align:right}
+.vacio{background:#fff;border:1px dashed var(--linea);border-radius:14px;padding:22px;text-align:center;color:var(--gris);font-size:14px}
+table.t{width:100%;border-collapse:collapse;font-size:13.5px;background:#fff}
+table.t th{text-align:left;font-size:12px;color:var(--gris);font-weight:600;border-bottom:1px solid var(--linea);padding:9px 10px}
+table.t td{border-bottom:1px solid var(--linea);padding:10px;vertical-align:top}
+.mini{border:1px solid var(--linea);background:#fff;border-radius:8px;padding:6px 10px;font-size:12.5px;color:var(--azul);margin:2px}
+.mini.rojo{color:#A3321B}
+.inst h4{margin:18px 0 6px;color:var(--azul)}
+.inst .it{display:grid;grid-template-columns:60px 1fr 1fr;gap:12px;font-size:13px;padding:8px 0;border-bottom:1px solid var(--linea);line-height:1.45}
+.inst .it .id{font-weight:700;color:var(--gris)}
+.tag{font-size:11px;background:var(--nar-c);color:#B5470A;border-radius:5px;padding:1px 6px;margin-left:4px}
+.login{max-width:380px;margin:80px auto;background:#fff;border-radius:18px;border:1px solid var(--linea);padding:28px}
+.login img{height:24px;margin-bottom:20px}
+.login input{width:100%;font:inherit;font-size:18px;padding:12px;border:1.5px solid var(--linea);border-radius:12px;margin-top:10px}
+.qrbox{display:flex;gap:16px;align-items:center;background:var(--azul-c);border-radius:12px;padding:12px;margin-top:8px}
+.qrbox img{background:#fff;padding:6px;border-radius:8px}
+</style>
+</head>
+<body>
+<div id="v-login" class="login">
+  <img src="img/cuvico-horizontal-color.png" alt="CUVICO">
+  <h2>Panel CUVICO</h2>
+  <p class="nota">Liderómetro VIDA · resultados globales y gestión de empresas.</p>
+  <input id="pin" type="password" placeholder="PIN del panel" autocomplete="current-password">
+  <div class="err" id="err-pin"></div>
+  <button class="btn" id="b-entrar" style="background:var(--azul)">Entrar</button>
+</div>
+
+<div id="v-panel" class="oculto">
+  <div class="top"><div class="pn">
+    <img src="img/cuvico-horizontal-negativo-simbolo-naranja.png" alt="CUVICO">
+    <h1>Panel · Liderómetro VIDA</h1>
+    <button id="b-act"><i class="ti ti-refresh"></i> Actualizar</button>
+    <button id="b-xls"><i class="ti ti-file-spreadsheet"></i> Exportar Excel</button>
+    <button id="b-salir"><i class="ti ti-logout"></i></button>
+  </div></div>
+  <div class="pn">
+    <div class="tabs"><button data-t="res" class="on">Resultados</button><button data-t="emp">Empresas y links</button><button data-t="inst">Instrumento</button></div>
+    <div id="t-res"></div>
+    <div id="t-emp" class="oculto"></div>
+    <div id="t-inst" class="oculto"></div>
+  </div>
+</div>
+
+<script src="vendor/xlsx.full.min.js" defer></script>
+<script src="vendor/qrcode.js"></script>
+<script src="js/instrumento.js"></script>
+<script src="js/calculo.js"></script>
+<script src="js/graficos.js"></script>
+<script src="js/panel.js"></script>
+</body>
+</html>

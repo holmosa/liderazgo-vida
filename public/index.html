@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Liderómetro VIDA · CUVICO</title>
+<meta name="theme-color" content="#08509F">
+<link rel="icon" href="img/cuvico-isotipo-naranja.png">
+<link rel="stylesheet" href="vendor/vendor.css">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<div class="app" id="app">
+
+  <section id="s-inicio" class="oculto">
+    <div class="hero">
+      <img src="img/cuvico-horizontal-negativo-simbolo-naranja.png" alt="CUVICO">
+      <div class="ey" id="ini-empresa">Liderazgo que da VIDA a la Cultura</div>
+      <h1>Liderómetro VIDA</h1>
+      <p>Descubre cómo es tu liderazgo hoy, qué cultura estás creando y qué prácticas pueden potenciarlo.</p>
+      <div class="vida-letras"><span style="background:var(--V);border:2px solid rgba(255,255,255,.35)">V</span><span style="background:var(--I)">I</span><span style="background:var(--D)">D</span><span style="background:var(--A)">A</span></div>
+    </div>
+    <div class="pantalla">
+      <div class="aviso"><i class="ti ti-lock"></i><div><b>Tus respuestas son anónimas.</b> Tu reporte es solo para ti. No te pedimos nombre ni correo.</div></div>
+      <p class="nota" style="margin-top:14px">Son 42 afirmaciones sobre situaciones reales del día a día. Toma unos 8 minutos. Responde por lo que <b>haces</b> hoy, no por lo que te gustaría hacer: así el reporte te será más útil.</p>
+      <button class="btn" id="b-comenzar">Comenzar</button>
+      <button class="btn link" id="b-tengo-codigo">Ya tengo un código: ver mi reporte</button>
+      <div id="caja-codigo" class="oculto" style="margin-top:6px">
+        <input id="in-codigo" placeholder="VIDA-7K3P" autocapitalize="characters" style="width:100%;font:inherit;font-size:18px;padding:13px;border:1.5px solid var(--linea);border-radius:12px;text-transform:uppercase;letter-spacing:.06em">
+        <div class="err" id="err-codigo"></div>
+        <button class="btn sec" id="b-ver-codigo" style="margin-top:4px">Ver mi reporte</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="s-datos" class="oculto">
+    <div class="pantalla">
+      <div class="prog-t"><span>Antes de empezar</span><span>Datos generales</span></div>
+      <h2>Cuéntanos tu contexto</h2>
+      <p class="nota">Solo sirven para comparar tus resultados con líderes en situaciones parecidas.</p>
+      <div class="campo"><label>¿Hoy ejerces una posición de liderazgo formal, con personas a cargo?</label><div class="chips" data-campo="formal"><button class="chip" data-v="si">Sí</button><button class="chip" data-v="no">No</button></div></div>
+      <div class="campo solo-formal oculto"><label>Nivel de liderazgo</label><div class="chips" data-campo="nivel"></div></div>
+      <div class="campo solo-formal oculto"><label>Tamaño de tu equipo (personas a cargo)</label><div class="chips" data-campo="equipo"></div></div>
+      <div class="campo"><label>Años de experiencia liderando, con cargo o sin él</label><div class="chips" data-campo="anios"></div></div>
+      <div class="campo"><label>País</label><div class="chips" data-campo="pais"></div></div>
+      <div class="err" id="err-datos"></div>
+      <button class="btn" id="b-datos">Continuar</button>
+    </div>
+  </section>
+
+  <section id="s-preg" class="oculto">
+    <div class="pantalla">
+      <div class="prog-t"><span id="p-num"></span><span id="p-pct"></span></div>
+      <div class="prog"><div id="p-bar"></div></div>
+      <div class="pregunta"><div class="tipo" id="p-tipo"></div><p id="p-txt"></p></div>
+      <div class="escala" id="p-escala"></div>
+      <div class="escala-l"><span id="p-l1"></span><span id="p-l4"></span><span id="p-l7"></span></div>
+      <div class="nav"><button id="b-atras"><i class="ti ti-arrow-left"></i> Anterior</button><button id="b-sig" class="oculto">Siguiente <i class="ti ti-arrow-right"></i></button></div>
+    </div>
+  </section>
+
+  <section id="s-enviando" class="oculto"><div class="cargando"><div class="spinner"></div><div id="env-txt">Preparando tu reporte…</div></div></section>
+
+  <section id="s-reporte" class="oculto"></section>
+</div>
+
+<script src="vendor/html2canvas.min.js" defer></script>
+<script src="vendor/jspdf.umd.min.js" defer></script>
+<script src="vendor/qrcode.js"></script>
+<script src="js/instrumento.js"></script>
+<script src="js/calculo.js"></script>
+<script src="js/graficos.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
